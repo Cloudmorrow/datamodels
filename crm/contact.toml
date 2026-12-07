@@ -1,8 +1,8 @@
 [datamodel]
 id = "contact"
-version = 2
+version = 3
 label = "Contact"
-description = "A person you know: how to reach them, and how you know them. Kept in a book, or your own when in none."
+description = "A person you know: how to reach them, and how you know them. Kept in a book — an address book the server shares, a team's, a company's customers — or your own when in none."
 domain = "crm"
 scopes = ["personal", "shared", "public"]
 title = "name"
@@ -11,10 +11,21 @@ in_space = "book"
 [fields]
 book = { kind = "link", to = "book", indexed = true, on_delete = "cascade" }
 name = { kind = "string", required = true }
+nickname = { kind = "string" }
 organisation = { kind = "link", to = "organisation", on_delete = "clear" }
+company = { kind = "string", indexed = true, description = "Where they work, as written: for one whose organisation is not kept as a record" }
 role = { kind = "string", label = "Job title" }
+department = { kind = "string" }
 email = { kind = "email" }
+work_email = { kind = "email", label = "Work email" }
+other_email = { kind = "email", label = "Other email" }
 phone = { kind = "phone" }
-birthday = { kind = "date" }
+mobile = { kind = "phone" }
+work_phone = { kind = "phone", label = "Work phone" }
 address = { kind = "text" }
+work_address = { kind = "text", label = "Work address" }
+website = { kind = "url" }
+birthday = { kind = "date" }
+anniversary = { kind = "date" }
+favourite = { kind = "bool", default = false, indexed = true }
 notes = { kind = "markdown" }
